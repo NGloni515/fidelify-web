@@ -31,5 +31,5 @@ El contrato de los endpoints está del lado del backend, en
 ## Estado
 
 - Formulario de inscripción con consentimiento de datos: funcional.
-- Botones de Apple/Google Wallet: llevan a la tarjeta cuando el backend tiene credenciales de Wallet; sin ellas, a un 501.
+- Botones de Apple/Google Wallet: salen los de las billeteras que el backend tiene configuradas; sin ninguna, solo el código de la tarjeta.
 - Landing de venta de Fidelify: pendiente.

@@ -83,8 +83,8 @@ En desarrollo, Vite reenvía `/api` a `http://localhost:3000`. En producción la
 página llama a `VITE_API_URL`.
 
 **No guarda nada en el navegador**: ni `localStorage`, ni cookies. Recargar
-después de inscribirse vuelve al formulario; inscribirse otra vez con el mismo
-teléfono devuelve la misma tarjeta.
+después de inscribirse vuelve al formulario, e inscribirse otra vez con el mismo
+teléfono manda al mostrador, donde le ayudan a guardar su tarjeta.
 
 ---
 

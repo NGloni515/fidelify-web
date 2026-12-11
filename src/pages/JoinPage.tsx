@@ -64,17 +64,8 @@ export function JoinPage() {
       </header>
 
       {result ? (
-        <section className="panel">
-          <h2>¡Listo! Ya eres parte del club</h2>
-          <p className="muted">Agrega tu tarjeta al celular para no perderla:</p>
-          <a className="wallet apple" href={apiUrl(result.appleWalletUrl)}>
-            Agregar a Apple Wallet
-          </a>
-          <a className="wallet google" href={apiUrl(result.googleWalletUrl)}>
-            Agregar a Google Wallet
-          </a>
-          <p className="muted small">Tu código: {result.serialNumber}</p>
-        </section>
+        <Joined result={result} />
+
       ) : (
         <form className="panel" onSubmit={onSubmit}>
           <label>
@@ -108,6 +99,35 @@ export function JoinPage() {
         </form>
       )}
     </Shell>
+  )
+}
+
+function Joined({ result }: { result: JoinResult }) {
+  const { appleWalletUrl, googleWalletUrl, serialNumber } = result
+  const anyWallet = appleWalletUrl || googleWalletUrl
+
+  return (
+    <section className="panel">
+      <h2>¡Listo! Ya eres parte del club</h2>
+      {anyWallet && <p className="muted">Agrega tu tarjeta al celular para no perderla:</p>}
+      {appleWalletUrl && (
+        <a className="wallet apple" href={apiUrl(appleWalletUrl)}>
+          Agregar a Apple Wallet
+        </a>
+      )}
+      {googleWalletUrl && (
+        <a className="wallet google" href={apiUrl(googleWalletUrl)}>
+          Agregar a Google Wallet
+        </a>
+      )}
+      {!(appleWalletUrl && googleWalletUrl) && (
+        <p className="muted">
+          {anyWallet && (appleWalletUrl ? '¿No tienes iPhone? ' : '¿Tienes iPhone? ')}
+          Guarda una captura de esta pantalla: con tu código te dan los sellos en la caja.
+        </p>
+      )}
+      <p className="muted small">Tu código: {serialNumber}</p>
+    </section>
   )
 }
 
