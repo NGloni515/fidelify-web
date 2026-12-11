@@ -35,14 +35,16 @@ Con el backend en `localhost:3000` (base arriba y seed cargado) y la página en
   cuántos sellos pide y cuál es el premio.
 - `/join/no-existe`: dice que no encuentra el negocio, sin pantalla en blanco.
 - Enviar sin marcar el consentimiento: no deja.
-- Inscribirse: aparecen los dos botones de la billetera y el código `FL-…`.
-- Inscribirse otra vez con el **mismo teléfono**: el código es el **mismo**.
+- Inscribirse: aparecen el código `FL-…` y un botón por cada billetera
+  configurada en el backend.
+- Inscribirse otra vez con el **mismo teléfono**: dice que ese celular ya tiene
+  una tarjeta y manda al mostrador, sin mostrar el código.
 - Un teléfono inválido (`123`): se lee el mensaje del backend y lo que estaba
   escrito sigue ahí.
 - **Con el backend apagado**: se ve un error, nunca la pantalla de "¡Listo!".
 
-En local, sin credenciales de Wallet en el backend, los botones de la billetera
-llevan a un 501: es lo esperado.
+En local, sin credenciales de Wallet en el backend, no sale ningún botón de la
+billetera, solo el código: es lo esperado.
 
 ## Orden de despliegue
 

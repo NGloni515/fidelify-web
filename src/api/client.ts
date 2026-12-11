@@ -36,8 +36,9 @@ export interface JoinResult {
   serialNumber: string
   balance: number
   stampsRequired: number
-  appleWalletUrl: string
-  googleWalletUrl: string
+  /** null mientras esa billetera no está configurada. */
+  appleWalletUrl: string | null
+  googleWalletUrl: string | null
 }
 
 export const publicApi = {

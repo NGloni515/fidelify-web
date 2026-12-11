@@ -12,7 +12,7 @@ describe solo el lado de la página.
 
 | Archivo | Qué |
 |---|---|
-| `src/pages/JoinPage.tsx` | La página, y el componente `Shell` |
+| `src/pages/JoinPage.tsx` | La página, y los componentes `Joined` y `Shell` |
 | `src/api/client.ts` | `publicApi` (`getProgram`, `join`), `apiUrl()` y los tipos |
 | `src/main.tsx` | Registra `/join/:slug` |
 
@@ -66,14 +66,23 @@ Mientras se envía, el botón se deshabilita y dice "Creando tu tarjeta…".
 
 ### 3. Inscrito
 
-`POST /public/businesses/:slug/join` devuelve el código de la tarjeta y las dos
-URLs de la billetera. La página cambia el formulario por:
+`POST /public/businesses/:slug/join` devuelve el código de la tarjeta y una URL por
+billetera, `null` la que el backend no tiene configurada. La página cambia el
+formulario por:
 
-- "Agregar a Apple Wallet" y "Agregar a Google Wallet", dos enlaces a esas URLs;
-- el código de la tarjeta (`FL-…`), como respaldo.
+- "Agregar a Apple Wallet" y "Agregar a Google Wallet", un enlace por cada URL
+  que llegó;
+- si falta alguna, la invitación a guardar una captura de la pantalla: con el
+  código también le dan los sellos en la caja;
+- el código de la tarjeta (`FL-…`).
 
-Se muestran **los dos botones siempre**, sin detectar si el celular es iPhone o
-Android.
+No se detecta si el celular es iPhone o Android.
+
+### 4. El celular ya estaba inscrito
+
+El backend responde 409 y el mensaje se lee debajo del formulario: ese celular ya
+tiene una tarjeta, y en el mostrador le ayudan a guardarla otra vez. La página no
+recibe el código ni ningún dato de esa tarjeta.
 
 ---
 
@@ -95,7 +104,8 @@ Android.
 ## Lo que NO hace esta página
 
 - No guarda nada en el navegador. Recargar después de inscribirse vuelve al
-  formulario; llenarlo otra vez con el mismo teléfono devuelve la misma tarjeta.
+  formulario, y llenarlo otra vez con el mismo teléfono ya no devuelve la tarjeta:
+  manda al mostrador.
 - No muestra los sellos que el cliente ya tiene. Eso lo dice la tarjeta en la
   billetera.
 - No tiene sesión ni cuenta.
@@ -104,10 +114,8 @@ Android.
 
 ## Sin resolver
 
-- **Sin credenciales de Wallet en el backend, el botón lleva a un 501** en
-  JSON crudo, sin una página que le explique nada al cliente.
-- **Se muestran los dos botones a cualquier celular**: un iPhone ve también el
-  de Google, y un Android el de Apple.
+- **Se muestran los mismos botones a cualquier celular**: un iPhone ve también
+  el de Google, y un Android el de Apple.
 - **Cualquier fallo al cargar dice "No encontramos este negocio."**, también si
   es la red o el servidor. Un cliente sin señal cree que el QR está mal.
 - **El teléfono no se normaliza.** `0991234567` y `+593991234567` terminan
